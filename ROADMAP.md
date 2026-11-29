@@ -31,5 +31,13 @@ Each milestone ends in a reviewable PR, reproducible test results and an explici
 
 See [M1.1 implementation and acceptance](docs/m1.1.md) for manual tests and outstanding gates.
 
+## M1.2 implementation — awaiting verification
+- [x] IndexedDB draft persistence, reserved separate history/portfolio stores, revision-checked transactions and save status.
+- [x] Versioned backup/restore, validation and storage information.
+- [x] Production manifest, icons and versioned static-only offline service worker.
+- [x] Automated schema, transaction, migration, reload and offline browser tests written.
+- [ ] Verify CI and physical install / offline behavior.
+See [M1.2 implementation](docs/m1.2.md). M1.R is the next recognition feasibility milestone.
+
 ## Delivery governance
 Record decisions as ADRs; each PR links milestone, scope, tests run, limitations and follow-up. No timetable promised before device/model feasibility. Risks: handwriting recognition and licensing (high), annotation misalignment (high), privacy/re-identification (high), storage eviction (medium), accessibility and timing bias (high), browser differences (medium). Mitigate via early benchmarks, immutable coordinates, abstention, privacy review, export and device pilot.

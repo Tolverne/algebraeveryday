@@ -1,9 +1,11 @@
-import React, {useRef,useState} from 'react';
+import React, {useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import type {InkRow,Point,Stroke} from '../../../packages/contracts/src/index.ts';
 import {createWorkspace,reduceWorkspace,clampPoint,hitStroke,strokePath,INK_WIDTH,MAX_HEIGHT,DEFAULT_HEIGHT,type Action,type Workspace} from '../../../packages/digital-ink/src/index.ts';
 import {exportDraft,exportSvg} from '../../../packages/digital-ink/src/export.ts';
 import {questionFor,type PracticeMode} from '../../../packages/question-generator/src/index.ts';
+import {DraftStore,DraftWriter,openLocalDatabase,compactWorkspace,makeBackup,parseBackup,BACKUP_LIMIT,MAX_SESSIONS,sessionKey,type DraftState,type StoredDraft,type SaveEvent} from '../../../packages/local-storage/src/index.ts';
+import {setupOffline,type OfflineStatus} from './offline.ts';
 import './style.css';
 
 type Tool='pen'|'eraser';
@@ -78,26 +80,93 @@ function Row({row,index,count,tool,dispatch,startedAt}:{row:InkRow;index:number;
   </section>;
 }
 type Session={workspace:Workspace;startedAt:number};
+type LiveState={seed:number;mode:PracticeMode;index:number;tool:Tool;sessions:Record<string,Session>};
 const makeSession=():Session=>({workspace:createWorkspace(newId()),startedAt:performance.now()});
-const sessionKey=(mode:PracticeMode,index:number)=>mode+':'+index;
+function initialState(saved:StoredDraft|null):LiveState {
+  if(!saved)return {seed:20261129,mode:'mixed',index:0,tool:'pen',sessions:{'mixed:0':makeSession()}};
+  const d=saved.draft,now=performance.now();
+  return {seed:d.seed,mode:d.mode,index:d.index,tool:d.tool,sessions:Object.fromEntries(Object.entries(d.sessions).map(([key,s])=>[key,{workspace:s.workspace,startedAt:now-s.elapsedMs}]))};
+}
+function snapshot(live:LiveState):DraftState{
+  const now=performance.now();
+  return {version:1,seed:live.seed,mode:live.mode,index:live.index,tool:live.tool,
+    sessions:Object.fromEntries(Object.entries(live.sessions).map(([key,s])=>[key,{workspace:compactWorkspace(s.workspace),elapsedMs:Math.max(0,now-s.startedAt)}]))};
+}
 function saveFile(name:string,contents:string,mime:string){
   const url=URL.createObjectURL(new Blob([contents],{type:mime}));
   const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
 }
-function App(){
-  const [mode,setMode]=useState<PracticeMode>('mixed');
-  const [index,setIndex]=useState(0);
-  const [seed]=useState(20261129);
-  const [tool,setTool]=useState<Tool>('pen');
-  const [sessions,setSessions]=useState<Record<string,Session>>(()=>({'mixed:0':makeSession()}));
+function App({store,saved}:{store:DraftStore;saved:StoredDraft|null}){
+  const [live,setLive]=useState(()=>initialState(saved));
+  const liveRef=useRef(live);
+  const [saveEvent,setSaveEvent]=useState<SaveEvent>(saved?{status:'saved',at:saved.savedAt}:{status:'ready'});
+  const dirty=useRef(false);
+  const writerRef=useRef<DraftWriter|null>(null);
+  if(!writerRef.current)writerRef.current=new DraftWriter(store,saved?.revision??null,event=>{
+    dirty.current=event.status==='saving'||event.status==='error';setSaveEvent(event);
+  });
+  const writer=writerRef.current;
   const [notice,setNotice]=useState('');
+  const [offline,setOffline]=useState<OfflineStatus>('preparing');
+  const [busy,setBusy]=useState(false);
+  const busyRef=useRef(false);
+  const [restored,setRestored]=useState(0);
+  const [usage,setUsage]=useState<string>('Check storage');
+  const fileRef=useRef<HTMLInputElement>(null);
+  const {mode,index,seed,tool,sessions}=live;
   const key=sessionKey(mode,index),session=sessions[key];
   const ws=session.workspace,question=questionFor(seed,index,mode);
-  const dispatch=(a:Action)=>setSessions(prev=>({...prev,[key]:{...prev[key],workspace:reduceWorkspace(prev[key].workspace,a)}}));
+  useEffect(()=>{
+    setupOffline(setOffline);
+    const warn=(e:BeforeUnloadEvent)=>{if(dirty.current){e.preventDefault();e.returnValue='';}};
+    window.addEventListener('beforeunload',warn);
+    return ()=>window.removeEventListener('beforeunload',warn);
+  },[]);
+  function update(next:LiveState){
+    if(busyRef.current)return;
+    liveRef.current=next;setLive(next);
+    void writer.enqueue(snapshot(next));
+  }
+  function dispatch(a:Action){
+    const current=liveRef.current,k=sessionKey(current.mode,current.index),s=current.sessions[k];
+    const workspace=reduceWorkspace(s.workspace,a);
+    if(workspace!==s.workspace)update({...current,sessions:{...current.sessions,[k]:{...s,workspace}}});
+  }
+  function setTool(next:Tool){const current=liveRef.current;if(next!==current.tool)update({...current,tool:next});}
   function navigate(nextMode:PracticeMode,nextIndex:number){
-    const next=sessionKey(nextMode,nextIndex);
-    setSessions(prev=>prev[next]?prev:{...prev,[next]:makeSession()});
-    setMode(nextMode);setIndex(nextIndex);setNotice('');
+    const current=liveRef.current,next=sessionKey(nextMode,nextIndex);
+    if(!current.sessions[next]&&Object.keys(current.sessions).length>=MAX_SESSIONS){setNotice('Draft limit reached. Export a backup before replacing work.');return;}
+    update({...current,mode:nextMode,index:nextIndex,sessions:current.sessions[next]?current.sessions:{...current.sessions,[next]:makeSession()}});
+    setNotice('');
+  }
+  function backup(){
+    try{saveFile('algebra-everyday-'+new Date().toISOString().slice(0,10)+'.aebackup',makeBackup(snapshot(liveRef.current)),'application/json');setNotice('Backup exported. It contains all current draft work and settings; keep it private.');}
+    catch(e){setNotice(e instanceof Error?e.message:'Backup failed.');}
+  }
+  async function restore(file:File){
+    if(busyRef.current)return;
+    busyRef.current=true;setBusy(true);setNotice('');
+    try{
+      if(file.size>BACKUP_LIMIT)throw new Error('Backup exceeds 64 MiB.');
+      const b=parseBackup(await file.text());
+      if(!window.confirm('Replace all locally saved practice drafts with this backup ('+Object.keys(b.draft.sessions).length+' questions)? Export your current backup first if needed.'))return;
+      await writer.flush();
+      // Keep the visible work unchanged unless the replacement transaction commits.
+      if(!await writer.enqueue(b.draft)){setNotice('Restore failed. Your previous work remains visible; export a backup before leaving.');return;}
+      const next=initialState({revision:1,savedAt:b.createdAt,draft:b.draft});
+      liveRef.current=next;setLive(next);setRestored(n=>n+1);setNotice('Backup restored on this device.');
+    }catch(e){setNotice(e instanceof Error?e.message:'Restore failed.');}
+    finally{busyRef.current=false;setBusy(false);}
+  }
+  async function checkStorage(request=false){
+    try{
+      const storage=navigator.storage;
+      if(!storage){setUsage('Storage information unavailable');return;}
+      if(request&&storage.persist)await storage.persist();
+      const persistent=await storage.persisted?.(),estimate=await storage.estimate?.();
+      const mib=(n:number)=>Math.round(n/1048576*10)/10+' MiB';
+      setUsage((persistent?'Persistent storage granted':'Browser-managed storage')+(estimate?.usage!==undefined?' · '+mib(estimate.usage)+' used by this site':'')+(estimate?.quota!==undefined?' / '+mib(estimate.quota)+' estimated quota':''));
+    }catch{setUsage('Storage information unavailable');}
   }
   function download(format:'json'|'svg'){
     const name='algebra-'+question.id;
@@ -107,17 +176,34 @@ function App(){
   }
   const written=ws.rows.reduce((n,r)=>n+r.strokes.length,0);
   return <div className="page">
-    <header className="top"><div className="brand"><span className="logo">ae<span>.</span></span><div><strong>Algebra Everyday</strong><small>Little steps. Lasting fluency.</small></div></div><div className="private"><span className="dot"/> On this device · M1.1</div></header>
+    <header className="top"><div className="brand"><span className="logo">ae<span>.</span></span><div><strong>Algebra Everyday</strong><small>Little steps. Lasting fluency.</small></div></div><div className="private"><span className="dot"/> On this device · M1.2</div></header>
     <main>
+      <div className="storage-banner" aria-live="polite"><span data-testid="save-status">{saveEvent.status==='saved'?'Saved on this device':saveEvent.status==='saving'?'Saving locally…':saveEvent.status==='error'?'Not saved — '+(saveEvent.message??'Storage error'):'Ready — saves after each edit'}</span><span data-testid="offline-status">{offline==='ready'?'Offline ready':offline==='development'?'Offline available in production preview':offline==='preparing'?'Preparing offline access…':offline==='error'?'Offline setup failed':'Offline requires HTTPS or localhost'}</span>{saveEvent.status==='error'&&<button disabled={busy} onClick={()=>void writer.enqueue(snapshot(liveRef.current))}>Retry save</button>}</div>
+      <fieldset disabled={busy} className="practice-fields">
       <div className="intro"><div><p className="eyebrow">PRACTICE / LINEAR EQUATIONS</p><h1>Make algebra feel natural.</h1><p>Write one mathematical step per line. Use your finger, stylus or mouse.</p></div><label className="mode">Practice type<select value={mode} onChange={e=>navigate(e.target.value as PracticeMode,0)}><option value="mixed">Mixed practice</option><option value="one-step">One-step equations</option><option value="two-step">Two-step equations</option></select></label></div>
       <section className="question"><div><span className="eyebrow">QUESTION {index+1}</span><p>Solve for <i>x</i></p><div className="equation" data-testid="question">{question.prompt.replace(/-/g,'−')}</div></div><div className="question-aside"><span>{question.family==='linear-two-step'?'Two-step':'One-step'}</span><small>Show your working</small></div></section>
       <div className="workspace-heading"><div><h2>Your working</h2><p>One step per line; expand a line for fractions.</p></div><span className="count">{ws.rows.length} {ws.rows.length===1?'line':'lines'} · {written} strokes</span></div>
       <div className="toolbar" aria-label="Drawing tools"><div className="tools"><button className={tool==='pen'?'selected':''} aria-pressed={tool==='pen'} onClick={()=>setTool('pen')}>✎ Pen</button><button className={tool==='eraser'?'selected':''} aria-pressed={tool==='eraser'} onClick={()=>setTool('eraser')}>▱ Eraser</button></div><div className="tools"><button disabled={!ws.past.length} onClick={()=>dispatch({type:'undo'})}>↶ Undo</button><button disabled={!ws.future.length} onClick={()=>dispatch({type:'redo'})}>↷ Redo</button></div><span className="toolbar-hint">{tool==='pen'?'Write in the white area':'Drag over a stroke to remove it'}</span></div>
-      <div className="rows" key={key}>{ws.rows.map((row,i)=><Row key={row.id} row={row} index={i} count={ws.rows.length} tool={tool} dispatch={dispatch} startedAt={session.startedAt}/>)}</div>
+      <div className="rows" key={key+":"+restored}>{ws.rows.map((row,i)=><Row key={row.id} row={row} index={i} count={ws.rows.length} tool={tool} dispatch={dispatch} startedAt={session.startedAt}/>)}</div>
       <button className="add" onClick={()=>dispatch({type:'add',id:newId()})}>+ Add working line</button>
       <div className="actions"><button disabled={index===0} onClick={()=>navigate(mode,index-1)}>← Previous</button><div className="exports"><button onClick={()=>download('json')}>Export JSON</button><button onClick={()=>download('svg')}>Export SVG</button></div><button className="primary" onClick={()=>navigate(mode,index+1)}>Next question →</button></div>
-      <div className="notice" role="status">{notice||'Prototype: automatic marking and persistent storage are not yet enabled. Work stays in this tab until reload; export anything you want to keep.'}</div>
+      </fieldset>
+      <details className="storage-panel"><summary>Local data &amp; backup</summary><p>Practice drafts and the last ten undo/redo snapshots per question are saved locally. Browser storage can still be cleared or evicted; keep a backup. This is not a teacher portfolio.</p><div className="storage-buttons"><button disabled={busy} onClick={backup}>Export backup</button><button disabled={busy} onClick={()=>fileRef.current?.click()}>Restore backup</button><input ref={fileRef} type="file" accept=".aebackup,application/json" hidden onChange={e=>{const file=e.target.files?.[0];e.target.value='';if(file)void restore(file);}}/><button disabled={busy} onClick={()=>void checkStorage(true)}>Request persistent storage</button><button disabled={busy} onClick={()=>void checkStorage()}>Check storage</button></div><p data-testid="storage-usage">{usage}</p><p>Install from your browser menu (Add to Home Screen / Install app) after the production app is offline ready. No uploads or accounts.</p></details>
+      <div className="notice" role="status">{notice||'Automatic marking is not yet enabled. Completed pen strokes and editing operations are saved automatically; unfinished gestures are not saved.'}</div>
     </main><footer><span>Private practice · no account · no uploads</span><nav><a href="/teacher">Teacher</a><a href="/recognition-lab">Recognition lab</a></nav></footer>
   </div>;
 }
-createRoot(document.getElementById('root')!).render(<App/>);
+const root=createRoot(document.getElementById('root')!);
+async function boot(){
+  root.render(<main className="boot"><h1>Algebra Everyday</h1><p>Opening your local practice book…</p></main>);
+  let store:DraftStore|undefined;
+  try{
+    store=new DraftStore(await openLocalDatabase());
+    const saved=await store.read();
+    root.render(<App store={store} saved={saved}/>);
+  }catch(e){
+    store?.close();
+    root.render(<main className="boot"><h1>Could not open local practice</h1><p>{e instanceof Error?e.message:'Local storage unavailable.'}</p><p>No existing data has been replaced. Close other tabs, check browser storage settings and retry. If saved data is invalid, do not clear it unless you have a backup.</p><button onClick={()=>void boot()}>Retry opening storage</button></main>);
+  }
+}
+void boot();

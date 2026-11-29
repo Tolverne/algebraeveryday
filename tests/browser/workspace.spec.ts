@@ -30,7 +30,7 @@ test('navigation preserves current tab work and JSON/SVG downloads',async({page}
 test('touch input commits and cancellation discards unfinished ink',async({browser})=>{
   const context=await browser.newContext({hasTouch:true,isMobile:true,viewport:{width:390,height:844}});const page=await context.newPage();
   try{
-    await page.goto('http://127.0.0.1:4173');const surface=page.getByTestId('ink-surface');await surface.scrollIntoViewIfNeeded();const b=await surface.boundingBox();if(!b)throw new Error('Missing surface');
+    await page.goto('http://127.0.0.1:4174');const surface=page.getByTestId('ink-surface');await surface.scrollIntoViewIfNeeded();const b=await surface.boundingBox();if(!b)throw new Error('Missing surface');
     await page.touchscreen.tap(b.x+b.width/2,b.y+b.height/2);await expect(surface.locator('[data-stroke-id]')).toHaveCount(1);
     await page.mouse.move(b.x+b.width/2+20,b.y+b.height/2);await page.mouse.down();
     await surface.dispatchEvent('pointercancel',{pointerId:1,pointerType:'mouse',isPrimary:true});
