@@ -1,6 +1,6 @@
 import {test,expect,type Page} from '@playwright/test';
 async function draw(page:Page,line=0){
-  const box=await page.getByTestId('ink-surface').nth(line).boundingBox();if(!box)throw new Error('Missing surface');
+  const surface=page.getByTestId('ink-surface').nth(line);await surface.scrollIntoViewIfNeeded();const box=await surface.boundingBox();if(!box)throw new Error('Missing surface');
   await page.mouse.move(box.x+30,box.y+25);await page.mouse.down();await page.mouse.move(box.x+100,box.y+65,{steps:10});await page.mouse.up();
 }
 test('draw, add, reorder, resize, erase, undo and redo',async({page})=>{
