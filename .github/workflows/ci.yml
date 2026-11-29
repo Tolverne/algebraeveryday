@@ -1,15 +1,19 @@
-name: Foundation checks
+name: Application checks
 on:
   push:
   pull_request:
 permissions:
   contents: read
 jobs:
-  smoke:
-    runs-on: ubuntu-latest
+  test:
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: npm ci --no-audit --no-fund
       - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser

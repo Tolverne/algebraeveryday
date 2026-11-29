@@ -1,5 +1,3 @@
-# question-generator
+# Question generator
 
-Seeded family/skill-based generation and versioned rubrics.
-
-Reserved package: implementation follows the roadmap; no production API yet.
+M1.1 deterministic demonstration generator for integer one- and two-step linear equations. Full question taxonomy, exact parser and rubric validation in M2.

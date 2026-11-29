@@ -1,5 +1,3 @@
-# digital-ink
+# Digital ink
 
-Capture pointer events, row state, stroke geometry, undo and safe SVG generation.
-
-Reserved package: implementation follows the roadmap; no production API yet.
+Pure TypeScript row and history reducer, stroke geometry, SVG and draft JSON export. Browser pointer handling resides in the student app. See `src/index.ts`, `src/export.ts` and `tests/ink.test.mjs`.

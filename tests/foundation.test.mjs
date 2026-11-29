@@ -11,12 +11,12 @@ test('golden fixture includes full, partial and abstained expectations', async (
   assert.ok(fixtures.some(x=>x.expected===1));
   assert.ok(fixtures.some(x=>x.expected===null));
 });
-test('all app shells identify themselves as M0', async () => {
-  for (const app of ['student','teacher','recognition-lab']) assert.match(await read('apps/'+app+'/index.html'), /M0/);
+test('student entry mounts React and remaining shells identify M0', async () => {
+  assert.match(await read('index.html'), /student\/src\/main.tsx/);
+  for (const app of ['teacher','recognition-lab']) assert.match(await read('apps/'+app+'/index.html'), /M0/);
 });
 test('classroom batch contract does not include ink or individual history fields', async () => {
   const source=await read('packages/contracts/src/index.ts');
   const batch=source.match(/export type ClassroomBatch = ([^\n]+)/)?.[1];
   assert.ok(batch); assert.doesNotMatch(batch,/Stroke|InkRow|Portfolio|AttemptHistory|studentId|deviceId|svg/i);
 });
-// These are scaffold checks only, not functional math, privacy or OCR tests.

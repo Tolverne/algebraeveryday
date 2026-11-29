@@ -20,14 +20,16 @@ Each milestone ends in a reviewable PR, reproducible test results and an explici
 | M7 | M5.2, M6.2 (if enabled) | Classroom pilot with consent, device evaluation, learning and fairness analysis; release decision |
 | M8+ | M7 | Additional algebra families, other mathematical domains; no scope expansion until baseline reliable |
 
-## Next implementation PR: M1.1
-- [ ] Introduce React/Vite and TypeScript with reproducible lockfile and CI.
-- [ ] Build one question panel and one initial blank working row; add, delete, reorder rows.
-- [ ] Capture stable stroke IDs and row-local normalized points via Pointer Events; handle pointer cancellation, scroll and pen/finger input.
-- [ ] Render original ink as SVG; eraser, clear, undo/redo and adjustable height; no keyboard entry needed.
-- [ ] Export a synthetic attempt as JSON and SVG; use deterministic question fixture, not fake recognition.
-- [ ] Add unit tests for row state and browser tests for input, resize and ordering.
+## M1.1 implementation — awaiting verification
+- [x] React/Vite, TypeScript, generated lockfile and CI configured; initial build, 13 unit and 3 browser tests pass. Final npm ci verification pending.
+- [x] Build one question panel and one initial blank working row; add, delete, reorder rows.
+- [x] Capture stable stroke IDs and row-local normalized points via Pointer Events; handle pointer cancellation, scroll and pen/finger input.
+- [x] Render original ink as SVG; eraser, clear, undo/redo and adjustable height; no keyboard entry needed.
+- [x] Export a synthetic attempt as JSON and SVG; use deterministic question fixture, not fake recognition.
+- [x] Add unit tests for row state and browser tests for input, resize and ordering.
 - [ ] Demonstrate on at least desktop and a touch device before marking M1.1 complete.
+
+See [M1.1 implementation and acceptance](docs/m1.1.md) for manual tests and outstanding gates.
 
 ## Delivery governance
 Record decisions as ADRs; each PR links milestone, scope, tests run, limitations and follow-up. No timetable promised before device/model feasibility. Risks: handwriting recognition and licensing (high), annotation misalignment (high), privacy/re-identification (high), storage eviction (medium), accessibility and timing bias (high), browser differences (medium). Mitigate via early benchmarks, immutable coordinates, abstention, privacy review, export and device pilot.
