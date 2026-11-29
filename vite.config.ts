@@ -14,6 +14,15 @@ function routes(base:string):Plugin{
         if(target){res.writeHead(302,{Location:base+target});res.end();}else next();
       });
     },
+    configurePreviewServer(server){
+      // Preserve legacy localhost URLs without the trailing slash; static Pages
+      // directory URLs are handled by the host itself, not this middleware.
+      server.middlewares.use((req,res,next)=>{
+        const path=(req.url??'').split('?')[0];
+        const relative=path.startsWith(base)?path.slice(base.length):'';
+        if(aliases.has(relative)){res.writeHead(302,{Location:base+relative+'/'});res.end();}else next();
+      });
+    },
     // A static host has no Vite middleware. Publish real directory index pages.
     generateBundle(_options,bundle){
       for(const [route,target] of aliases){
