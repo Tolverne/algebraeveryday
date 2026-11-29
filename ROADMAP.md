@@ -9,6 +9,7 @@ Each milestone ends in a reviewable PR, reproducible test results and an explici
 | M1.2 | M1.1 | IndexedDB drafts, service worker, offline reload, backup/restore; interrupted writes and migration tests |
 | M1.R | M0, M1.1 for real ink | Recognition feasibility spike: compare adapters on consented/synthetic fixtures, record latency and limitations; go/no-go before investing in full recognition |
 | M2.1 | M0 | Seeded question generator and exact rational parser; independently cross-check against SymPy |
+| M2.1c | M2.1 | Static GitHub Pages deployment, base-path-safe PWA, independent hosted-path browser tests |
 | M2.2 | M2.1 | Equivalence, transformations, rubric/ECF, error codes and traceable annotations; golden test matrix |
 | M3.1 | M1.R | Recognition lab with row playback, symbol groups, confidence, top-k, ground truth and dataset provenance |
 | M3.2 | M3.1 | Chosen local model adapter in worker; calibration, writer-disjoint evaluation, ambiguity handling; no dependency on cloud |
@@ -62,6 +63,13 @@ See [M2.1a](docs/m2.1a.md).
 - [x] Independent SymPy oracle in CI (test-only).
 - [ ] M2.2a transformation evidence and diagnostics; M2.2b rubric, ECF and feedback.
 See [M2.1b](docs/m2.1b.md).
+
+## M2.1c — GitHub Pages
+- [x] Production subpath build and static directory routes; local root build retained.
+- [x] Base-aware service worker, manifest, icons and navigation.
+- [x] CI static-host simulation and deployment workflow.
+- [ ] Owner switches Pages source to GitHub Actions; verify first live deployment and physical tablet installation.
+See [deployment guide](docs/m2.1c.md).
 
 ## Delivery governance
 Record decisions as ADRs; each PR links milestone, scope, tests run, limitations and follow-up. No timetable promised before device/model feasibility. Risks: handwriting recognition and licensing (high), annotation misalignment (high), privacy/re-identification (high), storage eviction (medium), accessibility and timing bias (high), browser differences (medium). Mitigate via early benchmarks, immutable coordinates, abstention, privacy review, export and device pilot.

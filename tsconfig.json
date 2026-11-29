@@ -25,6 +25,8 @@
     "packages/**/src/**/*.ts",
     "vite.config.ts",
     "playwright.config.ts",
-    "tests/browser/**/*.ts"
+    "tests/browser/**/*.ts",
+    "playwright.pages.config.ts",
+    "tests/pages/**/*.ts"
   ]
 }

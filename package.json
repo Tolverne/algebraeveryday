@@ -16,6 +16,9 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4174 --strictPort",
     "test:browser": "playwright test",
+    "build:pages": "tsc --noEmit && vite build --mode pages --outDir dist-pages",
+    "preview:pages": "node scripts/serve-pages.mjs",
+    "test:pages": "playwright test --config playwright.pages.config.ts",
     "benchmark:recognition": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/recognition-benchmark.mjs"
   },
   "dependencies": {
