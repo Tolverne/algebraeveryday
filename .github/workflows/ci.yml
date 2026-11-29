@@ -15,6 +15,11 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm test
       - run: npm run benchmark:recognition
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r tests/requirements-math.txt
+      - run: python tests/sympy_crosscheck.py
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
