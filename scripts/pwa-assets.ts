@@ -1,5 +1,7 @@
 import {createHash} from 'node:crypto';
 import {deflateSync} from 'node:zlib';
+import {readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
 import type {Plugin} from 'vite';
 
 // Deterministic PNG icon: a cream stylized 'a' and gold dot on a forest-green square.
@@ -31,11 +33,14 @@ export function pwaAssets():Plugin{
   return {
     name:'algebra-offline-build',apply:'build',enforce:'post',
     generateBundle(_options,bundle){
-      for(const size of [192,512])this.emitFile({type:'asset',fileName:'icon-'+size+'.png',source:icon(size)});
+      const icons=[192,512].map(size=>({name:'icon-'+size+'.png',source:icon(size)}));
+      for(const item of icons)this.emitFile({type:'asset',fileName:item.name,source:item.source});
       const files=Object.keys(bundle).filter(name=>name==='index.html'||name.startsWith('assets/')).sort();
       // Include content hash (HTML may change without changing JS names).
       const hash=createHash('sha256');
       for(const name of files){const item=bundle[name];hash.update(name);hash.update(item.type==='asset'?item.source:item.code);}
+      hash.update(readFileSync(resolve(import.meta.dirname,'../public/manifest.webmanifest')));
+      for(const item of icons)hash.update(item.source);
       hash.update('ae-pwa-v1');
       const version=hash.digest('hex').slice(0,20);
       const precache=['/','/manifest.webmanifest','/icon-192.png','/icon-512.png',...files.map(n=>'/'+n)];

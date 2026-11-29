@@ -2,11 +2,21 @@ export type OfflineStatus='development'|'unavailable'|'preparing'|'ready'|'error
 export function setupOffline(report:(status:OfflineStatus)=>void):void{
   if(import.meta.env.DEV){report('development');return;}
   if(!('serviceWorker' in navigator)){report('unavailable');return;}
-  report('preparing');
-  void navigator.serviceWorker.register('/sw.js',{scope:'/'}).then(async registration=>{
-    // ready means the worker installed its complete precache; first-load claim is asynchronous.
-    await navigator.serviceWorker.ready;
+  const sw=navigator.serviceWorker;
+  report(sw.controller?'ready':'preparing');
+  void sw.register('/sw.js',{scope:'/'}).then(async registration=>{
+    if(registration.active)report('ready');
+    const installing=registration.installing;
+    if(installing)installing.addEventListener('statechange',()=>{
+      if(installing.state==='redundant'&&!registration.active)report('error');
+    });
+    // Ready means the complete precache has installed. Claim may finish just after activation.
+    await sw.ready;
     report('ready');
-    if(registration.waiting)console.info('Algebra Everyday update available; close all app tabs to activate.');
-  }).catch(()=>report('error'));
+  }).catch(async()=>{
+    // An offline update check can fail while an already installed shell still works.
+    if(sw.controller){report('ready');return;}
+    try{const existing=await sw.getRegistration('/');report(existing?.active?'ready':'error');}
+    catch{report('error');}
+  });
 }

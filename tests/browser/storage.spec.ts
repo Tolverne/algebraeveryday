@@ -38,7 +38,7 @@ test('offline reload and edit after complete production precache; no external re
   await page.goto('/');await draw(page);await saved(page);
   await expect(page.getByTestId('offline-status')).toHaveText('Offline ready');await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
   await context.setOffline(true);
-  await page.reload();await expect(strokes(page)).toHaveCount(1);await draw(page);await saved(page);
+  await page.reload();await expect(strokes(page)).toHaveCount(1);await expect(page.getByTestId('offline-status')).toHaveText('Offline ready');await draw(page);await saved(page);
   await page.reload();await expect(strokes(page)).toHaveCount(2);expect(external).toEqual([]);
 });
 test('stale tab does not overwrite another tab; unsaved stroke still visible',async({page,context})=>{
