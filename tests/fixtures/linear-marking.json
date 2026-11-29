@@ -1,0 +1,65 @@
+[
+  {
+    "prompt": "2x+3=7",
+    "rows": [
+      "2x=4",
+      "x=2"
+    ],
+    "expected": 3
+  },
+  {
+    "prompt": "2x+3=7",
+    "rows": [
+      "2x=10",
+      "x=5"
+    ],
+    "expected": 1
+  },
+  {
+    "prompt": "2x+3=7",
+    "rows": [
+      "x=2"
+    ],
+    "expected": 1
+  },
+  {
+    "prompt": "2x+3=7",
+    "rows": [
+      "x=(7-3)/2",
+      "x=2"
+    ],
+    "expected": 3
+  },
+  {
+    "prompt": "2x+3=7",
+    "rows": [
+      "2x=4",
+      "x=4"
+    ],
+    "expected": 1
+  },
+  {
+    "prompt": "2x+3=7",
+    "rows": [
+      "4=2x",
+      "2=x"
+    ],
+    "expected": 3
+  },
+  {
+    "prompt": "2x+3=7",
+    "rows": [
+      "2x=4",
+      "2x=4",
+      "x=2"
+    ],
+    "expected": 3
+  },
+  {
+    "prompt": "2x+3=7",
+    "rows": [
+      "[unreadable]"
+    ],
+    "expected": null
+  }
+]

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+*.onnx
+*.pt
+*.pth
+ml/datasets/raw/
+ml/datasets/private/
+*.aep
+*.aebackup
+.DS_Store
