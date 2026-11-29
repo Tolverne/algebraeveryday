@@ -21,7 +21,7 @@ Each milestone ends in a reviewable PR, reproducible test results and an explici
 | M8+ | M7 | Additional algebra families, other mathematical domains; no scope expansion until baseline reliable |
 
 ## M1.1 implementation — awaiting verification
-- [ ] React/Vite, TypeScript and CI configured; generate reproducible lockfile and verify build/tests.
+- [x] React/Vite, TypeScript, generated lockfile and CI configured; initial build, 13 unit and 3 browser tests pass. Final npm ci verification pending.
 - [x] Build one question panel and one initial blank working row; add, delete, reorder rows.
 - [x] Capture stable stroke IDs and row-local normalized points via Pointer Events; handle pointer cancellation, scroll and pen/finger input.
 - [x] Render original ink as SVG; eraser, clear, undo/redo and adjustable height; no keyboard entry needed.

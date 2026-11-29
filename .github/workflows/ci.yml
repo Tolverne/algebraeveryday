@@ -12,12 +12,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-audit --no-fund
-      - name: Record generated lockfile for M1.1 bootstrap
-        run: |
-          echo AE_LOCKFILE_BEGIN
-          cat package-lock.json
-          echo AE_LOCKFILE_END
+      - run: npm ci --no-audit --no-fund
       - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps chromium
