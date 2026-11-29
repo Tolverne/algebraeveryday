@@ -51,8 +51,17 @@ See [M1.R feasibility](docs/m1.r.md). M2 deterministic mathematics can proceed i
 - [x] Math.js parsing adapter; restricted token stream, library-neutral AST, original source spans.
 - [x] Fraction.js BigInt rational arithmetic and constant evaluator.
 - [x] Mathematics inspector in the recognition lab; parser can be tested without handwriting.
-- [ ] M2.1b linear-form reduction, domain checks, solution/equivalence, configurable generator and independent SymPy cross-check.
+- [x] M2.1b linear-form reduction, domain checks, solution/equivalence, configurable generator and independent SymPy cross-check tooling.
 See [M2.1a](docs/m2.1a.md).
+
+## M2.1b — exact linear equations
+- [x] Affine expression reduction, left/right forms, difference and normalized canonical equation.
+- [x] Unique solution, identity, contradiction and domain-aware equivalence.
+- [x] Versioned configurable generator; legacy questionFor unchanged.
+- [x] Mathematics Inspector comparison and generator controls.
+- [x] Independent SymPy oracle in CI (test-only).
+- [ ] M2.2a transformation evidence and diagnostics; M2.2b rubric, ECF and feedback.
+See [M2.1b](docs/m2.1b.md).
 
 ## Delivery governance
 Record decisions as ADRs; each PR links milestone, scope, tests run, limitations and follow-up. No timetable promised before device/model feasibility. Risks: handwriting recognition and licensing (high), annotation misalignment (high), privacy/re-identification (high), storage eviction (medium), accessibility and timing bias (high), browser differences (medium). Mitigate via early benchmarks, immutable coordinates, abstention, privacy review, export and device pilot.

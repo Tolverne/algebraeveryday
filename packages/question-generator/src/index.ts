@@ -17,3 +17,5 @@ export function questionFor(seed:number,index:number,mode:PracticeMode='mixed'):
   const family=two?'linear-two-step':b===0?'linear-multiply':'linear-add-subtract';
   return {id:'q-'+seed+'-'+mode+'-'+index,seed:seed+':'+mode+':'+index,family,version:'m1.1-v1',prompt:lhs+' = '+c,skills:[family],solution:{numerator:String(solution),denominator:'1'},rubricVersion:'v1-planned',maxMarks:two?3:2};
 }
+
+export * from './configurable.ts';
