@@ -2,7 +2,7 @@
 
 Private, local-first handwritten mathematics practice for developing automaticity. Students write with a stylus or finger, receive feedback directly on their ink, and retain their own learning history. Teachers optionally receive class-level analytics; individual portfolios are shared only by explicit file export.
 
-**Status:** M1.2 local draft storage and offline student practice; awaiting verification. Recognition, marking, assessed portfolios and cloud services are not implemented. Teacher and recognition lab remain placeholders.
+**Status:** M1.R experimental recognition lab and M1.2 local/offline student practice. No production marking or recognition integration, assessed portfolios or cloud services. Teacher remains a placeholder.
 
 ## Quick start
 Node.js 22+:
@@ -14,6 +14,9 @@ Node.js 22+:
 Open http://localhost:4173 (teacher at /teacher, lab at /recognition-lab).
 Browser checks: npx playwright install chromium; npm run test:browser.
 For offline/install testing run `npm run build` then `npm run preview` at http://localhost:4174. Dev and preview have separate storage origins. Browser checks use the production build. See [M1.2 local storage and offline guide](docs/m1.2.md). Keep backups; browser storage may be cleared. No real student records.
+
+## Recognition lab
+Open http://localhost:4173/recognition-lab, import student ink JSON, inspect and label rows, compare the two local geometric baselines. Run `npm run benchmark:recognition` for the synthetic smoke benchmark, or `npm run benchmark:recognition -- path/to/dataset.json` for local labelled rows. See [M1.R feasibility](docs/m1.r.md).
 
 ## Start here
 - [Product specification](docs/product.md)

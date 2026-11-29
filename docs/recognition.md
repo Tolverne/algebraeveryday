@@ -17,3 +17,6 @@ Load synthetic/approved local samples, replay strokes, view normalized row, segm
 
 ## Data and rights
 Potential sources: MathWriting (https://github.com/google-research/google-research/tree/master/mathwriting), CROHME, EMNIST. Verify dataset terms, code licence, weights, redistribution and commercial use separately before downloading or distributing. No automatic collection of student ink. Use synthetic fixtures and consented adult volunteers initially; school/guardian approval and explicit purpose/retention review before any child data collection. Writer-disjoint split; no personal or raw student data in repo, cloud analytics or CI. Model registry records hash, source, licences, scope, metrics and limitations. Local personalization optional, resettable, never silently uploaded.
+
+## M1.R implementation
+See [feasibility report](m1.r.md). Two local geometric baselines and labelled-data benchmark exist; external neural models are not integrated. Synthetic template perturbations are not evidence of real handwriting accuracy.

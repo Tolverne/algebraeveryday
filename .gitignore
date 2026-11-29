@@ -17,3 +17,6 @@ ml/datasets/private/
 *.aep
 *.aebackup
 .DS_Store
+
+# Recognition lab exports are private; keep manually collected samples outside Git.
+algebra-recognition-dataset*.json

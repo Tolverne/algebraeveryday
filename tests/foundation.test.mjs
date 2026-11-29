@@ -11,9 +11,10 @@ test('golden fixture includes full, partial and abstained expectations', async (
   assert.ok(fixtures.some(x=>x.expected===1));
   assert.ok(fixtures.some(x=>x.expected===null));
 });
-test('student entry mounts React and remaining shells identify M0', async () => {
+test('student and lab entries mount React and teacher remains M0', async () => {
   assert.match(await read('index.html'), /student\/src\/main.tsx/);
-  for (const app of ['teacher','recognition-lab']) assert.match(await read('apps/'+app+'/index.html'), /M0/);
+  assert.match(await read('apps/teacher/index.html'), /M0/);
+  assert.match(await read('apps/recognition-lab/index.html'), /recognition-lab\/src\/main.tsx/);
 });
 test('classroom batch contract does not include ink or individual history fields', async () => {
   const source=await read('packages/contracts/src/index.ts');
