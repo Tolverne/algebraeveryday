@@ -1,5 +1,3 @@
-# recognition
+# Recognition (M1.R)
 
-Pluggable local recognition adapters and worker lifecycle; never judge mathematical correctness.
-
-Reserved package: implementation follows the roadmap; no production API yet.
+Experimental TypeScript segmentation, reversible normalization, hand-authored glyph templates, point-cloud and stroke-sequence distances, top-k predictions, abstention, sample validation and benchmark. No trained weights or runtime network calls. See docs/m1.r.md.

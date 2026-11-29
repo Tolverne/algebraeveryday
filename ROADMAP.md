@@ -39,5 +39,13 @@ See [M1.1 implementation and acceptance](docs/m1.1.md) for manual tests and outs
 - [ ] Verify CI and physical install / offline behavior.
 See [M1.2 implementation](docs/m1.2.md). M1.R is the next recognition feasibility milestone.
 
+## M1.R feasibility spike — experimental
+- [x] Local ink sample import, replay, normalisation and candidate segmentation.
+- [x] Two independent distance metrics over a shared hand-authored template bank, top-k and heuristic abstention.
+- [x] Ground-truth row and stroke-group labels, local dataset export and benchmark CLI/UI.
+- [ ] Collect consented adult handwriting; measure writer-disjoint coverage/error and physical-device latency.
+- [ ] Evaluate third-party model/weight licences and run MathNote OCR / CoMER adapters on the same held-out samples before selecting a production recogniser.
+See [M1.R feasibility](docs/m1.r.md). M2 deterministic mathematics can proceed independently; M3 production recognition remains gated.
+
 ## Delivery governance
 Record decisions as ADRs; each PR links milestone, scope, tests run, limitations and follow-up. No timetable promised before device/model feasibility. Risks: handwriting recognition and licensing (high), annotation misalignment (high), privacy/re-identification (high), storage eviction (medium), accessibility and timing bias (high), browser differences (medium). Mitigate via early benchmarks, immutable coordinates, abstention, privacy review, export and device pilot.

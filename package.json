@@ -15,7 +15,8 @@
     "dev": "vite --host 127.0.0.1 --port 4173 --strictPort",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4174 --strictPort",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "benchmark:recognition": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/recognition-benchmark.mjs"
   },
   "dependencies": {
     "react": "19.1.0",

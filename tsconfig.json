@@ -20,6 +20,8 @@
   "include": [
     "apps/student/src/**/*.ts",
     "apps/student/src/**/*.tsx",
+    "apps/recognition-lab/src/**/*.ts",
+    "apps/recognition-lab/src/**/*.tsx",
     "packages/**/src/**/*.ts",
     "vite.config.ts",
     "playwright.config.ts",
