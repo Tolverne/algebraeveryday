@@ -1,5 +1,2 @@
-# math-engine
-
-Exact rational arithmetic and equation normalization/equivalence.
-
-Reserved package: implementation follows the roadmap; no production API yet.
+# Math engine (M2.1a)
+Fraction.js BigInt rational adapter and constant-subexpression evaluation. No equation solving yet. See docs/m2.1a.md.

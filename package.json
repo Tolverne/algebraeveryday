@@ -19,6 +19,8 @@
     "benchmark:recognition": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/recognition-benchmark.mjs"
   },
   "dependencies": {
+    "mathjs": "15.3.0",
+    "fraction.js": "5.3.4",
     "react": "19.1.0",
     "react-dom": "19.1.0"
   },

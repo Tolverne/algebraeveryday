@@ -47,5 +47,12 @@ See [M1.2 implementation](docs/m1.2.md). M1.R is the next recognition feasibilit
 - [ ] Evaluate third-party model/weight licences and run MathNote OCR / CoMER adapters on the same held-out samples before selecting a production recogniser.
 See [M1.R feasibility](docs/m1.r.md). M2 deterministic mathematics can proceed independently; M3 production recognition remains gated.
 
+## M2.1a — exact arithmetic and parsing
+- [x] Math.js parsing adapter; restricted token stream, library-neutral AST, original source spans.
+- [x] Fraction.js BigInt rational arithmetic and constant evaluator.
+- [x] Mathematics inspector in the recognition lab; parser can be tested without handwriting.
+- [ ] M2.1b linear-form reduction, domain checks, solution/equivalence, configurable generator and independent SymPy cross-check.
+See [M2.1a](docs/m2.1a.md).
+
 ## Delivery governance
 Record decisions as ADRs; each PR links milestone, scope, tests run, limitations and follow-up. No timetable promised before device/model feasibility. Risks: handwriting recognition and licensing (high), annotation misalignment (high), privacy/re-identification (high), storage eviction (medium), accessibility and timing bias (high), browser differences (medium). Mitigate via early benchmarks, immutable coordinates, abstention, privacy review, export and device pilot.
