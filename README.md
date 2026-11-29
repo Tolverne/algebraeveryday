@@ -2,7 +2,18 @@
 
 Private, local-first handwritten mathematics practice for developing automaticity. Students write with a stylus or finger, receive feedback directly on their ink, and retain their own learning history. Teachers optionally receive class-level analytics; individual portfolios are shared only by explicit file export.
 
-**Status:** M0 foundation; no production recognition, marking, storage, or network service yet.
+**Status:** M1.1 digital ink implementation, awaiting verification. Student workspace is interactive; recognition, marking, persistent storage and cloud services are not implemented. Teacher and recognition lab remain M0 placeholders.
+
+## Quick start
+Node.js 22+:
+    npm install
+    npm test
+    npm run build
+    npm run dev
+
+Open http://localhost:4173 (teacher at /teacher, lab at /recognition-lab).
+Browser checks: npx playwright install chromium; npm run test:browser.
+See [M1.1 manual acceptance and limitations](docs/m1.1.md). Work is in-memory only; export before reloading. No real student records.
 
 ## Start here
 - [Product specification](docs/product.md)
@@ -14,14 +25,6 @@ Private, local-first handwritten mathematics practice for developing automaticit
 - [Testing and release gates](docs/testing.md)
 - [Roadmap](ROADMAP.md)
 - [Development guide](CONTRIBUTING.md)
-
-## Quick start
-Node.js 22+; no third-party dependencies in M0.
-```sh
-npm test
-npm run dev
-```
-Open http://localhost:4173. The student, teacher and recognition-lab pages are deliberately labelled placeholders, not working applications. M1 will introduce the chosen UI stack and lockfile.
 
 ## Non-negotiables
 - No student accounts, no student identifiers in cloud analytics, no cloud handwriting endpoint.
