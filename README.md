@@ -15,6 +15,9 @@ Open http://localhost:4173 (teacher at /teacher, lab at /recognition-lab).
 Browser checks: npx playwright install chromium; npm run test:browser.
 For offline/install testing run `npm run build` then `npm run preview` at http://localhost:4174. Dev and preview have separate storage origins. Browser checks use the production build. See [M1.2 local storage and offline guide](docs/m1.2.md). Keep backups; browser storage may be cleared. No real student records.
 
+## GitHub Pages (M2.1c)
+Set Settings → Pages → Source to GitHub Actions. After a successful deployment, open https://tolverne.github.io/algebraeveryday/ (lab: /algebraeveryday/recognition-lab/, teacher: /algebraeveryday/teacher/). The workflow builds and deploys `dist-pages` from main. For a local static-host simulation run `npm run build:pages`, `npm run preview:pages`, then open http://127.0.0.1:4175/algebraeveryday/. `npm run test:pages` exercises this exact build. See [deployment guide](docs/m2.1c.md). Hosted and localhost storage are separate origins. GitHub project sites under the same owner share an origin: use a dedicated origin for sensitive student data before pilot.
+
 ## Recognition lab
 Open http://localhost:4173/recognition-lab, import student ink JSON, inspect and label rows, compare the two local geometric baselines. Run `npm run benchmark:recognition` for the synthetic smoke benchmark, or `npm run benchmark:recognition -- path/to/dataset.json` for local labelled rows. See [M1.R feasibility](docs/m1.r.md).
 

@@ -190,7 +190,7 @@ function App({store,saved}:{store:DraftStore;saved:StoredDraft|null}){
       </fieldset>
       <details className="storage-panel"><summary>Local data &amp; backup</summary><p>Practice drafts and the last ten undo/redo snapshots per question are saved locally. Browser storage can still be cleared or evicted; keep a backup. This is not a teacher portfolio.</p><div className="storage-buttons"><button disabled={busy} onClick={backup}>Export backup</button><button disabled={busy} onClick={()=>fileRef.current?.click()}>Restore backup</button><input ref={fileRef} type="file" accept=".aebackup,application/json" hidden onChange={e=>{const file=e.target.files?.[0];e.target.value='';if(file)void restore(file);}}/><button disabled={busy} onClick={()=>void checkStorage(true)}>Request persistent storage</button><button disabled={busy} onClick={()=>void checkStorage()}>Check storage</button></div><p data-testid="storage-usage">{usage}</p><p>Install from your browser menu (Add to Home Screen / Install app) after the production app is offline ready. No uploads or accounts.</p></details>
       <div className="notice" role="status">{notice||'Automatic marking is not yet enabled. Completed pen strokes and editing operations are saved automatically; unfinished gestures are not saved.'}</div>
-    </main><footer><span>Private practice · no account · no uploads</span><nav><a href="/teacher">Teacher</a><a href="/recognition-lab">Recognition lab</a></nav></footer>
+    </main><footer><span>Private practice · no account · no uploads</span><nav><a href={import.meta.env.BASE_URL+'teacher/'}>Teacher</a><a href={import.meta.env.BASE_URL+'recognition-lab/'}>Recognition lab</a></nav></footer>
   </div>;
 }
 const root=createRoot(document.getElementById('root')!);
