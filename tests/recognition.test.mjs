@@ -38,6 +38,8 @@ test('empty and oversized rows abstain; possible fraction flagged',()=>{
 });
 test('single symbol or incomplete equality never accepted as complete row',()=>{
  assert.equal(inspect(syntheticCase('2').row,'ordered').recognition.status,'ambiguous');
+ assert.equal(inspect(syntheticCase('x=').row,'ordered').recognition.status,'ambiguous');
+ assert.equal(inspect(syntheticCase('=').row,'ordered').recognition.status,'ambiguous');
 });
 test('sample import discards expected answers and timestamps; labelled export round trip',()=>{
  const c=syntheticCase('3x=22');

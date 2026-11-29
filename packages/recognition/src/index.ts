@@ -42,7 +42,7 @@ export function inspect(row:InkRow,adapter:AdapterId):Inspection{
  beam=beam.map(b=>({...b,score:b.score/groups.length}));
  const warnings=[...segmentation.warnings];
  if(groups.some(g=>g.distance>.19||g.margin<.025))warnings.push('Low similarity or small candidate margin');
- if(!/^[0-9x()+\-/=]+$/.test(beam[0].text)||[...beam[0].text].filter(c=>c==='=').length!==1)warnings.push('Not a complete single-equality row (heuristic)');
+ if(!/^[0-9x()+\-/]+=[0-9x()+\-/]+$/.test(beam[0].text))warnings.push('Not a complete single-equality row (heuristic)');
  const status=segmentation.warnings.some(w=>w.includes('fraction'))?'unsupported':warnings.length?'ambiguous':'recognized';
  return {recognition:{rowId:row.id,revision:row.revision,modelVersion:version,status,candidates:beam},groups,warnings,milliseconds:performance.now()-start};
 }

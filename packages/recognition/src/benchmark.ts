@@ -15,7 +15,7 @@ export function benchmark(cases:readonly LabCase[],adapter:AdapterId){
    const ok=prediction===truth,accept=r.recognition.status==='recognized';
    if(ok)exact++;if(accept){accepted++;if(!ok)acceptedWrong++;}
    errors+=editDistance(truth,prediction);characters+=truth.length;times.push(r.milliseconds);
-   if(c.symbols.length){
+   if(c.symbols.length&&c.symbols.flatMap(s=>s.strokeIds).length===c.row.strokes.length){
      const expected=new Map(c.symbols.map(s=>[key(s.strokeIds),s.label]));truthGroups+=expected.size;predictedGroups+=r.groups.length;
      for(const g of r.groups){const label=expected.get(key(g.group.strokes.map(s=>s.id)));if(label!==undefined){matchedGroups++;if(label===g.alternatives[0].text)correctSymbols++;}}
    }
