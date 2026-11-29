@@ -2,7 +2,7 @@
 
 Private, local-first handwritten mathematics practice for developing automaticity. Students write with a stylus or finger, receive feedback directly on their ink, and retain their own learning history. Teachers optionally receive class-level analytics; individual portfolios are shared only by explicit file export.
 
-**Status:** M1.R experimental recognition lab and M1.2 local/offline student practice. No production marking or recognition integration, assessed portfolios or cloud services. Teacher remains a placeholder.
+**Status:** M2.1a restricted mathematical parser/exact arithmetic, M1.R experimental recognition lab and M1.2 local/offline student practice. No production marking or recognition integration, assessed portfolios or cloud services. Teacher remains a placeholder.
 
 ## Quick start
 Node.js 22+:
@@ -17,6 +17,8 @@ For offline/install testing run `npm run build` then `npm run preview` at http:/
 
 ## Recognition lab
 Open http://localhost:4173/recognition-lab, import student ink JSON, inspect and label rows, compare the two local geometric baselines. Run `npm run benchmark:recognition` for the synthetic smoke benchmark, or `npm run benchmark:recognition -- path/to/dataset.json` for local labelled rows. See [M1.R feasibility](docs/m1.r.md).
+
+The Mathematics inspector at the bottom of the recognition lab tests typed mathematical expressions or a selected recognition candidate independently of the ink model. See [M2.1a](docs/m2.1a.md).
 
 ## Start here
 - [Product specification](docs/product.md)
