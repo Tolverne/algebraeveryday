@@ -2,18 +2,18 @@
 
 Private, local-first handwritten mathematics practice for developing automaticity. Students write with a stylus or finger, receive feedback directly on their ink, and retain their own learning history. Teachers optionally receive class-level analytics; individual portfolios are shared only by explicit file export.
 
-**Status:** M1.1 digital ink implementation, awaiting verification. Student workspace is interactive; recognition, marking, persistent storage and cloud services are not implemented. Teacher and recognition lab remain M0 placeholders.
+**Status:** M1.2 local draft storage and offline student practice; awaiting verification. Recognition, marking, assessed portfolios and cloud services are not implemented. Teacher and recognition lab remain placeholders.
 
 ## Quick start
 Node.js 22+:
-    npm install
+    npm ci
     npm test
     npm run build
     npm run dev
 
 Open http://localhost:4173 (teacher at /teacher, lab at /recognition-lab).
 Browser checks: npx playwright install chromium; npm run test:browser.
-See [M1.1 manual acceptance and limitations](docs/m1.1.md). Work is in-memory only; export before reloading. No real student records.
+For offline/install testing run `npm run build` then `npm run preview` at http://localhost:4174. Dev and preview have separate storage origins. Browser checks use the production build. See [M1.2 local storage and offline guide](docs/m1.2.md). Keep backups; browser storage may be cleared. No real student records.
 
 ## Start here
 - [Product specification](docs/product.md)

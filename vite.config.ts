@@ -1,5 +1,6 @@
 import { defineConfig, type Plugin } from 'vite';
 import { resolve } from 'node:path';
+import { pwaAssets } from './scripts/pwa-assets.ts';
 
 const aliases = new Map([['/teacher','/apps/teacher/index.html'],['/teacher/','/apps/teacher/index.html'],['/recognition-lab','/apps/recognition-lab/index.html'],['/recognition-lab/','/apps/recognition-lab/index.html']]);
 const legacyRoutes: Plugin = {
@@ -14,7 +15,7 @@ const legacyRoutes: Plugin = {
   }); }
 };
 export default defineConfig({
-  plugins: [legacyRoutes],
+  plugins: [legacyRoutes,pwaAssets()],
   build: { rollupOptions: { input: {
     student: resolve(import.meta.dirname,'index.html'),
     teacher: resolve(import.meta.dirname,'apps/teacher/index.html'),
