@@ -1,0 +1,15 @@
+# Local history, portfolio and sharing
+
+## Three separate local stores
+1. Draft/current work: raw points, row revisions, undo state; recover after restart.
+2. Analytical history: compact record for every submitted attempt (question family/seed, skill tags, marks, error codes, time, hints, retry, status, versions). No raw ink or full transcript required in permanent history. Preserve history on portfolio pruning.
+3. Evidence portfolio: bounded immutable ink snapshots, generated SVG view, recognition and annotations, linked to history. Student can inspect, pin, remove and select for export.
+
+## Proposed retention defaults (configurable, review at M5)
+Keep last 30 marked attempts, up to 4 representative samples per active skill per term (early/latest, common error, improvement), plus student-pinned items. Deduplicate by attempt ID. Budget 50 MiB and 200 unpinned snapshots, evict oldest non-representative then redundant representative snapshots; protect pinned work and notify if quota/pins exhaust budget. Never silently delete analytics or pinned work. Term boundaries local/configurable; retain representative older work until budget pressure. Selection uses deterministic diversity and time strata, includes unsuccessful attempts and recovery; not only best marks. Student can disable retention, delete history/ink independently or export backup. Retention numbers are proposals, not commitments.
+
+## Sharing workflow
+Send sample / term portfolio -> choose date range, attempts and optional summary -> preview exactly what is included -> export .aep JSON file -> OS share sheet where file sharing available, otherwise download and manually attach to school-approved email. No backend relay, teacher directory, or email credentials. Teacher viewer imports file locally, displays handwriting, feedback, dates and progress; no login needed to view, no upload, no hidden telemetry. Optional name entered locally at export only, never required. Exported email attachments may be retained by email providers/school systems; outside Algebra Everyday's cloud boundary. Warn user before sharing; no automatic sends. Optional term reminder is local and user-controlled.
+
+## Format v1 (planned)
+UTF-8 JSON with format='algebra-everyday-portfolio', version=1, createdAt, optional studentLabel, range, summary, entries. Each entry has question, compact outcome, rows (points only), annotations and optional confirmed transcript. Generate SVG from validated ink; no scripts, remote URLs, HTML, embedded SVG, or executable content. Strict schema, finite coordinates, bounded arrays, byte/depth limits (initial 10 MiB import, 100 entries; split large exports), supported versions, duplicate checks and untrusted text rendering. Export only selected items, never local IDs used for classroom sync, device identifiers, credentials or raw timing unless essential. File is not proof against tampering; formative evidence only. Teacher can explicitly delete local imports. Separate full-device backup format and restore workflow; do not conflate with portfolio.

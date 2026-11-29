@@ -1,0 +1,33 @@
+# Delivery roadmap
+
+Each milestone ends in a reviewable PR, reproducible test results and an explicit demo. Do not advance on the assumption that recognition works; run a feasibility spike early alongside M1. M0 is the planning and scaffold milestone, not a completed application.
+
+| Milestone | Depends on | Deliverable and exit gate |
+|---|---|---|
+| M0 | — | Product and architecture docs, contracts, fixtures, workspace skeleton, smoke checks; owner review |
+| M1.1 | M0 | React/TypeScript student shell, seeded questions, independent SVG ink rows, pointer capture and undo; mouse/touch/pen manual checks |
+| M1.2 | M1.1 | IndexedDB drafts, service worker, offline reload, backup/restore; interrupted writes and migration tests |
+| M1.R | M0, M1.1 for real ink | Recognition feasibility spike: compare adapters on consented/synthetic fixtures, record latency and limitations; go/no-go before investing in full recognition |
+| M2.1 | M0 | Seeded question generator and exact rational parser; independently cross-check against SymPy |
+| M2.2 | M2.1 | Equivalence, transformations, rubric/ECF, error codes and traceable annotations; golden test matrix |
+| M3.1 | M1.R | Recognition lab with row playback, symbol groups, confidence, top-k, ground truth and dataset provenance |
+| M3.2 | M3.1 | Chosen local model adapter in worker; calibration, writer-disjoint evaluation, ambiguity handling; no dependency on cloud |
+| M4 | M1.2, M2.2, M3.2 | Complete handwriting-to-feedback flow; clarification/redraw, scoring, retries, local history; marking quality gate |
+| M5.1 | M4 | Learning profile, active-time measurement, adaptive practice and delayed retention |
+| M5.2 | M4 | Bounded portfolio selection, pinning, term/sample export and offline teacher import; security and retention tests |
+| M6.1 | M5.1 | Privacy-reviewed class codes, opt-in aggregate sync, teacher authentication and isolated classroom storage |
+| M6.2 | M6.1 | Class dashboard, threshold suppression, weekly summaries and out-of-lesson activity; threat-model and school approval |
+| M7 | M5.2, M6.2 (if enabled) | Classroom pilot with consent, device evaluation, learning and fairness analysis; release decision |
+| M8+ | M7 | Additional algebra families, other mathematical domains; no scope expansion until baseline reliable |
+
+## Next implementation PR: M1.1
+- [ ] Introduce React/Vite and TypeScript with reproducible lockfile and CI.
+- [ ] Build one question panel and one initial blank working row; add, delete, reorder rows.
+- [ ] Capture stable stroke IDs and row-local normalized points via Pointer Events; handle pointer cancellation, scroll and pen/finger input.
+- [ ] Render original ink as SVG; eraser, clear, undo/redo and adjustable height; no keyboard entry needed.
+- [ ] Export a synthetic attempt as JSON and SVG; use deterministic question fixture, not fake recognition.
+- [ ] Add unit tests for row state and browser tests for input, resize and ordering.
+- [ ] Demonstrate on at least desktop and a touch device before marking M1.1 complete.
+
+## Delivery governance
+Record decisions as ADRs; each PR links milestone, scope, tests run, limitations and follow-up. No timetable promised before device/model feasibility. Risks: handwriting recognition and licensing (high), annotation misalignment (high), privacy/re-identification (high), storage eviction (medium), accessibility and timing bias (high), browser differences (medium). Mitigate via early benchmarks, immutable coordinates, abstention, privacy review, export and device pilot.
