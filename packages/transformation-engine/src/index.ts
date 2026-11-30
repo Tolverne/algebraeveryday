@@ -219,7 +219,7 @@ export function createTransformationEngine(parser:MathParser=mathParser,linear:L
    const direct=orient(p,c,false),reverse=orient(p,c,true);
    // Orientation is chosen using unchanged structure/value, then operation
    // evidence. No original-solution correctness is used to select a reading.
-   const rank=(s:Side[])=>s.reduce((n,v)=>n+(same(v.old,v.next)?4:unchanged(v)?2:0),0);
+   const rank=(s:Side[])=>s.reduce((n,v)=>n+(same(v.old,v.next)?16:unchanged(v)?8:0)+(z(v.before.a)===z(v.after.a)?1:0),0);
    if(status==='valid'){
     if(p.analysis.solution.kind!=='unique'&&c.analysis.solution.kind!=='unique'&&!direct.every(unchanged)&&!reverse.every(unchanged)){
      return {...common,orientation:'undetermined',operations:[op(c.row,'equivalent-unexplained','unexplained','Same degenerate solution set; no method is established.',direct)],diagnostics:[]};
