@@ -2,7 +2,7 @@
 
 Private, local-first handwritten mathematics practice for developing automaticity. Students write with a stylus or finger, receive feedback directly on their ink, and retain their own learning history. Teachers optionally receive class-level analytics; individual portfolios are shared only by explicit file export.
 
-**Status:** M2.1b exact linear-equation analysis and configurable question generation, M1.R experimental recognition lab and M1.2 local/offline student practice. No production marking or recognition integration, assessed portfolios or cloud services. Teacher remains a placeholder.
+**Status:** M2.2a transformation analysis, M2.1b exact linear-equation analysis and configurable question generation, M1.R experimental recognition lab and M1.2 local/offline student practice. No production marking or recognition integration, assessed portfolios or cloud services. Teacher remains a placeholder.
 
 ## Quick start
 Node.js 22+:
@@ -22,6 +22,8 @@ Set Settings → Pages → Source to GitHub Actions. After a successful deployme
 Open http://localhost:4173/recognition-lab, import student ink JSON, inspect and label rows, compare the two local geometric baselines. Run `npm run benchmark:recognition` for the synthetic smoke benchmark, or `npm run benchmark:recognition -- path/to/dataset.json` for local labelled rows. See [M1.R feasibility](docs/m1.r.md).
 
 The Mathematics inspector at the bottom of the recognition lab tests typed mathematical expressions or a selected recognition candidate independently of the ink model. See [M2.1a](docs/m2.1a.md) and [M2.1b](docs/m2.1b.md). The inspector now shows exact solutions, compares solution sets and generates configurable questions without changing the existing student practice stream.
+
+The Transformation Laboratory (section 7) compares consecutive working rows, shows possible misconceptions and evidence spans, and separates local validity from original-question equivalence. See [M2.2a](docs/m2.2a.md). No automatic marks yet.
 
 ## Start here
 - [Product specification](docs/product.md)

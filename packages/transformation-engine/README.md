@@ -1,5 +1,3 @@
-# transformation-engine
+# Transformation engine (M2.2a)
 
-Analyze transitions and possible misconceptions; preserve evidence and ambiguity.
-
-Reserved package: implementation follows the roadmap; no production API yet.
+Versioned, replaceable compare/analyzeSequence API for exact linear equations. Depends on MathParser, LinearEngine and RationalArithmetic, never a recognizer implementation. Local validity, original relation, operation evidence and diagnostic hypotheses are independent. See docs/m2.2a.md. No marks.

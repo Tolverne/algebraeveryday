@@ -61,15 +61,25 @@ See [M2.1a](docs/m2.1a.md).
 - [x] Versioned configurable generator; legacy questionFor unchanged.
 - [x] Mathematics Inspector comparison and generator controls.
 - [x] Independent SymPy oracle in CI (test-only).
-- [ ] M2.2a transformation evidence and diagnostics; M2.2b rubric, ECF and feedback.
+- [x] M2.2a transformation evidence and diagnostics.
+- [ ] M2.2b rubric, ECF and feedback.
 See [M2.1b](docs/m2.1b.md).
 
 ## M2.1c — GitHub Pages
 - [x] Production subpath build and static directory routes; local root build retained.
 - [x] Base-aware service worker, manifest, icons and navigation.
 - [x] CI static-host simulation and deployment workflow.
-- [ ] Owner switches Pages source to GitHub Actions; verify first live deployment and physical tablet installation.
+- [x] Owner confirms first live deployment works.
+- [ ] Physical tablet installation verification.
 See [deployment guide](docs/m2.1c.md).
+
+## M2.2a — transformation analysis
+- [x] Versioned local transition engine, original-solution relation, side orientation and exact operation hypotheses.
+- [x] Structural evidence for explicit operations, combined steps, repeated/reversed lines and equivalent unexplained jumps.
+- [x] Conservative misconception hypotheses and source-span/ink-anchor localization.
+- [x] Transformation laboratory, golden transition cases and browser tests.
+- [ ] M2.2b rubric criteria, mark allocation, ECF decisions and ambiguity-aware grading.
+See [M2.2a](docs/m2.2a.md).
 
 ## Delivery governance
 Record decisions as ADRs; each PR links milestone, scope, tests run, limitations and follow-up. No timetable promised before device/model feasibility. Risks: handwriting recognition and licensing (high), annotation misalignment (high), privacy/re-identification (high), storage eviction (medium), accessibility and timing bias (high), browser differences (medium). Mitigate via early benchmarks, immutable coordinates, abstention, privacy review, export and device pilot.
