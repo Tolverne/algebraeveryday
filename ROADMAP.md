@@ -62,7 +62,7 @@ See [M2.1a](docs/m2.1a.md).
 - [x] Mathematics Inspector comparison and generator controls.
 - [x] Independent SymPy oracle in CI (test-only).
 - [x] M2.2a transformation evidence and diagnostics.
-- [ ] M2.2b rubric, ECF and feedback.
+- [x] M2.2b rubric, ECF and feedback in the development lab.
 See [M2.1b](docs/m2.1b.md).
 
 ## M2.1c — GitHub Pages
@@ -78,8 +78,16 @@ See [deployment guide](docs/m2.1c.md).
 - [x] Structural evidence for explicit operations, combined steps, repeated/reversed lines and equivalent unexplained jumps.
 - [x] Conservative misconception hypotheses and source-span/ink-anchor localization.
 - [x] Transformation laboratory, golden transition cases and browser tests.
-- [ ] M2.2b rubric criteria, mark allocation, ECF decisions and ambiguity-aware grading.
+- [x] M2.2b rubric criteria, mark allocation, ECF decisions and conservative uncertainty gate.
 See [M2.2a](docs/m2.2a.md).
+
+## M2.2b — criterion-based marking
+- [x] Versioned initial one-/two-step rubrics, exact validated question metadata.
+- [x] Method credit once per criterion, explicit combined operations, final accuracy, ECF.
+- [x] Pending/unsupported outcomes, feedback evidence and real-anchor annotations.
+- [x] Marking laboratory and golden score matrix, root/Pages browser tests.
+- [ ] M2.3 integrated lab and expanded evaluation; M4 handwriting candidate adjudication and feedback overlay.
+See [M2.2b](docs/m2.2b.md).
 
 ## Delivery governance
 Record decisions as ADRs; each PR links milestone, scope, tests run, limitations and follow-up. No timetable promised before device/model feasibility. Risks: handwriting recognition and licensing (high), annotation misalignment (high), privacy/re-identification (high), storage eviction (medium), accessibility and timing bias (high), browser differences (medium). Mitigate via early benchmarks, immutable coordinates, abstention, privacy review, export and device pilot.
