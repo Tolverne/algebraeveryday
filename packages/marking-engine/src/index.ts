@@ -5,7 +5,7 @@ import {linearEngine,type LinearEngine,type EquationAnalysis,type LinearForm} fr
 import {rational,ArithmeticError,type RationalArithmetic} from '../../math-engine/src/index.ts';
 import {transformationEngine,evidenceForRow,type TransformationEngine,type Evidence,type Transition,type WorkingRow} from '../../transformation-engine/src/index.ts';
 import {rubricFor,RUBRIC_VERSION} from './rubrics.ts';
-import type {MarkingEngine,MarkingRow,DetailedMarking,CriterionResult,Criterion,Feedback,Rubric} from './types.ts';
+import type {MarkingEngine,MarkingRow,DetailedMarking,CriterionResult,Criterion,CriterionId,Feedback,Rubric} from './types.ts';
 export * from './types.ts';
 export * from './rubrics.ts';
 export const MARKING_VERSION='criterion-marking-v1';
