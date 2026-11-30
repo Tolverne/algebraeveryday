@@ -62,3 +62,11 @@ test('hosted student ink remains available on offline reload and edits stay loca
  await draw();await page.reload();await expect(surface.locator('[data-stroke-id]')).toHaveCount(2);
  expect(outside).toEqual([]);
 });
+
+test('hosted transformation lab analyzes local error and recovery',async({page})=>{
+ await page.goto(base+'recognition-lab/');
+ await page.getByRole('combobox',{name:'Transformation example'}).selectOption('1');
+ await expect(page.getByTestId('transition-1')).toContainText('wrong-inverse-additive');
+ await expect(page.getByTestId('transition-2')).toContainText('Valid local step');
+ await expect(page.getByTestId('transition-2')).toContainText('Original question: not-equivalent');
+});
