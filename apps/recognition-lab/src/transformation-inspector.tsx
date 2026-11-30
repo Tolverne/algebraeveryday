@@ -39,5 +39,5 @@ export function TransformationInspector({suggestion}:{suggestion:string}){
  {t.diagnostics.map((d,j)=><div key={j} className="transition-detail"><strong>{d.code}</strong><p>{d.message}</p><EvidenceView items={d.evidence} rows={[original,...rows]}/></div>)}
  {t.issue&&<div className="transition-detail"><strong>{t.issue.code}</strong><p>{t.issue.message}</p><EvidenceView items={[t.issue.evidence]} rows={[original,...rows]}/></div>}
  </article>)}</div>
- <p>Version: {data.version}. No method marks or error-carried-forward decisions yet.</p></section>;
+ <p>Version: {data.version}. Mark allocation is in section 8; this section shows transition evidence only.</p></section>;
 }

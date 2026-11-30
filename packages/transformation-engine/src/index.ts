@@ -39,7 +39,7 @@ function hasDistribution(e:Expr):boolean{
  }
  return e.kind==='unary'&&hasDistribution(e.operand);
 }
-function evidence(row:WorkingRow,span:Span):Evidence{
+export function evidenceForRow(row:WorkingRow,span:Span):Evidence{
  const t=row.transcript;
  // Only trust exact text alignment and anchors belonging to this row. If a real
  // whole-row anchor is supplied, require all symbol stroke IDs to belong to it.
@@ -115,7 +115,7 @@ export function createTransformationEngine(parser:MathParser=mathParser,linear:L
   const operand=scalar(num.right);return operand!==null&&eq(num.op==='-'?q.neg(operand):operand,q.neg(b));
  }
  function op(row:WorkingRow,code:OperationCode,support:Operation['support'],message:string,sides:Side[],extra:Partial<Pick<Operation,'amount'|'term'>>={}):Operation{
-  return {code,support,message,...extra,evidence:sides.map(s=>evidence(row,s.next.span))};
+  return {code,support,message,...extra,evidence:sides.map(s=>evidenceForRow(row,s.next.span))};
  }
  function operations(row:WorkingRow,sides:Side[],swapped:boolean):Operation[]{
   const [l,r]=sides;
@@ -159,7 +159,7 @@ export function createTransformationEngine(parser:MathParser=mathParser,linear:L
   if(candidates.length===1)return candidates;
   return [op(row,'equivalent-unexplained','unexplained',candidates.length?'Several operations could explain this step; no unique method is established.':'The equations are equivalent; a single supported operation is not established.',sides)];
  }
- function diagnostic(row:WorkingRow,code:DiagnosticCode,message:string,span:Span):Diagnostic{return {code,message,evidence:[evidence(row,span)]};}
+ function diagnostic(row:WorkingRow,code:DiagnosticCode,message:string,span:Span):Diagnostic{return {code,message,evidence:[evidenceForRow(row,span)]};}
  // A single changed constant subtree with unchanged surrounding AST. This
  // detects a possible arithmetic slip without assuming how a number was obtained.
  function slip(old:Expr,next:Expr):Span|null{
@@ -211,7 +211,7 @@ export function createTransformationEngine(parser:MathParser=mathParser,linear:L
   if(!ready(p)||!ready(c)){
    const bad=!ready(p)?p:!ready(c)?c:null;
    if(!bad)throw new Error('Unreachable');
-   return {...base,status:'undetermined',originalRelation:relation,orientation:'undetermined',operations:[],diagnostics:[],issue:{rowId:bad.row.id,code:bad.issue.code,message:bad.issue.message,evidence:evidence(bad.row,bad.issue.span)}};
+   return {...base,status:'undetermined',originalRelation:relation,orientation:'undetermined',operations:[],diagnostics:[],issue:{rowId:bad.row.id,code:bad.issue.code,message:bad.issue.message,evidence:evidenceForRow(bad.row,bad.issue.span)}};
   }
   const status=linear.compare(p.analysis,c.analysis).kind==='equivalent'?'valid':'invalid';
   const common={...base,status,originalRelation:relation,previousSolution:p.analysis.solution,currentSolution:c.analysis.solution} as const;
@@ -242,7 +242,7 @@ export function createTransformationEngine(parser:MathParser=mathParser,linear:L
    return {...common,orientation:b>a?'swapped':'as-written',operations:[],diagnostics:diagnostics(c.row,b>a?reverse:direct)};
   }catch(e){
    if(!(e instanceof ArithmeticError))throw e;
-   return {...common,status:'undetermined',orientation:'undetermined',operations:[],diagnostics:[],issue:{rowId:c.row.id,code:e.code,message:e.message,evidence:evidence(c.row,c.ast.span)}};
+   return {...common,status:'undetermined',orientation:'undetermined',operations:[],diagnostics:[],issue:{rowId:c.row.id,code:e.code,message:e.message,evidence:evidenceForRow(c.row,c.ast.span)}};
   }
  }
  return {version:TRANSFORMATION_VERSION,compare(previous,current,original=previous){return comparePrepared(prepare(previous),prepare(current),prepare(original));},

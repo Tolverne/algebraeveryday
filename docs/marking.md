@@ -26,4 +26,6 @@ Two-step question: M1 remove additive term, M2 isolate variable, A1 final correc
 ## Transformation diagnostics
 Compare previous/current ASTs using rewrite rules: add/subtract constant on both sides, multiply/divide by nonzero rational, simplify arithmetic, collect terms, expand (future). Generate plausible error patterns: wrong inverse, one-sided operation, arithmetic slip, sign error, wrong divisor. Only assert what is evident; phrase hypotheses as possible errors. If ambiguous, generic balance feedback. Map error/mark to minimal reliable source tokens; otherwise whole row. Feedback separate from ink; red/green plus icon/text. Record criterion IDs, transition status, ECF, code, anchor IDs and version. No negative marks; omitted criteria get 0 when fully assessable.
 
-M2.2a implements transition classification and diagnostic hypotheses; see [transition semantics](m2.2a.md). No rubric scoring, ECF awarding or recognition selection yet.
+M2.2a implements transition classification and diagnostic hypotheses; see [transition semantics](m2.2a.md). M2.2b implements initial rubric scoring and ECF; recognition selection remains deferred.
+
+See [M2.2b](m2.2b.md) for implemented rubric scope, answer-only policy and conservative abstention.

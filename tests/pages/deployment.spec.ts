@@ -70,3 +70,12 @@ test('hosted transformation lab analyzes local error and recovery',async({page})
  await expect(page.getByTestId('transition-2')).toContainText('Valid local step');
  await expect(page.getByTestId('transition-2')).toContainText('Original question: not-equivalent');
 });
+
+test('hosted marking lab scores ECF and pending clarification',async({page})=>{
+ await page.goto(base+'recognition-lab/');
+ await page.getByRole('combobox',{name:'Marking example'}).selectOption('1');
+ await expect(page.getByTestId('marking-score')).toHaveText('1 / 3');
+ await expect(page.getByTestId('criterion-M2')).toContainText('ECF');
+ await page.getByRole('combobox',{name:'Marking example'}).selectOption('8');
+ await expect(page.getByTestId('marking-score')).toHaveText('Pending / ungraded');
+});
